@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="ORANGE PULSE — an unofficial Hanwha Life Esports fan dashboard.">
+  <title>ORANGE PULSE — HLE Fan Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Orange Pulse home">
+      <span class="brand-mark">OP<span>●</span></span>
+      <span class="brand-copy"><b>ORANGE PULSE</b><small>HANWHA LIFE ESPORTS FAN HUB</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="overview">Overview</button>
+      <button class="nav-link" data-page="players">Players</button>
+      <button class="nav-link" data-page="schedule">Schedule</button>
+      <button class="nav-link" data-page="videos">Videos</button>
+      <button class="nav-link" data-page="records">Records</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="languageBtn" aria-label="Switch language">한</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle contrast">◐</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span><span data-en="THE ORANGE SIDE" data-ko="오렌지의 편">THE ORANGE SIDE</span></div>
+        <h1>ONE TEAM.<br><em>ONE PULSE.</em></h1>
+        <p data-en="Your independent home for HLE players, matches, videos and team history." data-ko="HLE 선수, 경기, 영상과 팀 기록을 한곳에서 만나는 팬 대시보드.">Your independent home for HLE players, matches, videos and team history.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" data-go="players"><span data-en="MEET THE ROSTER" data-ko="로스터 보기">MEET THE ROSTER</span> <b>↗</b></button>
+          <button class="text-btn" data-go="schedule"><span data-en="VIEW SCHEDULE" data-ko="일정 보기">VIEW SCHEDULE</span> <b>→</b></button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-ring"></div>
+        <div class="hero-word">HLE</div>
+        <div class="hero-tag">2027<br><b>ROSTER</b></div>
+        <div class="hero-line"></div>
+        <div class="hero-caption">KCZGC <span>•</span> EST. 2018</div>
+      </div>
+      <div class="hero-bottom"><span>UNOFFICIAL FAN PROJECT</span><span>BUILT FOR THE ORANGE SIDE&nbsp; ↗</span></div>
+    </section>
+
+    <section class="page-section" id="overviewPage">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / THE LINEUP</div><h2>THE <em>ROSTER</em></h2></div>
+        <button class="outline-btn" data-go="players">ALL PLAYERS ↗</button>
+      </div>
+      <div class="roster-grid" id="overviewRoster"></div>
+      <div class="dashboard-grid">
+        <article class="panel next-panel">
+          <div class="panel-top"><span class="eyebrow">02 / MATCH CENTRE</span><span class="status-pill muted">DATA NOT CONNECTED</span></div>
+          <h3 data-en="NEXT MATCH" data-ko="다음 경기">NEXT MATCH</h3>
+          <div class="match-placeholder"><div class="team-badge">HLE</div><span class="vs">VS</span><div class="opponent-badge">TBD</div></div>
+          <p class="muted-copy" data-en="Connect an official schedule source to show confirmed fixtures and results here." data-ko="공식 일정 데이터 연결 후 확정된 경기와 결과가 표시됩니다.">Connect an official schedule source to show confirmed fixtures and results here.</p>
+          <button class="text-btn" data-go="schedule">OPEN MATCH CENTRE →</button>
+        </article>
+        <article class="panel pulse-panel">
+          <div class="panel-top"><span class="eyebrow">03 / YOUR FAN SPACE</span><span class="mini-star">✳</span></div>
+          <h3>YOUR <em>PULSE</em></h3>
+          <p class="muted-copy" data-en="Save your favourite players and keep your personal HLE shortlist close." data-ko="좋아하는 선수를 저장하고 나만의 HLE 목록을 만들어 보세요.">Save your favourite players and keep your personal HLE shortlist close.</p>
+          <div class="saved-count"><strong id="savedCount">00</strong><span data-en="SAVED PLAYERS" data-ko="저장한 선수">SAVED PLAYERS</span></div>
+          <button class="text-btn" data-go="players">MANAGE FAVOURITES →</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section hidden" id="playersPage">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / KCZGC</div><h2>MEET THE <em>FIVE</em></h2><p class="section-sub" data-en="The selected HLE roster. Select a player to open their profile." data-ko="선택된 HLE 로스터입니다. 선수를 선택해 프로필을 확인하세요.">The selected HLE roster. Select a player to open their profile.</p></div>
+      </div>
+      <div class="filter-row"><div class="search-wrap"><span>⌕</span><input id="playerSearch" type="search" placeholder="Search players..." aria-label="Search players"></div><span class="filter-note">2027 SEASON / ROSTER</span></div>
+      <div class="roster-grid full-roster" id="fullRoster"></div>
+    </section>
+
+    <section class="page-section hidden" id="schedulePage">
+      <div class="section-heading"><div><div class="eyebrow">02 / MATCH CENTRE</div><h2>THE <em>SCHEDULE</em></h2><p class="section-sub">Fixtures, results and match-day information.</p></div></div>
+      <div class="notice-panel"><span class="notice-icon">◷</span><div><b>Schedule connection needed</b><p>There are no fixtures displayed yet. This starter site does not invent match dates or results. Connect an official LoL Esports data source to populate this section.</p></div></div>
+      <div class="empty-state"><span>◎</span><b>READY FOR MATCH DAY</b><small>Official fixtures and results will appear here after data integration.</small></div>
+    </section>
+
+    <section class="page-section hidden" id="videosPage">
+      <div class="section-heading"><div><div class="eyebrow">03 / MEDIA ROOM</div><h2>THE <em>VIDEOS</em></h2><p class="section-sub">Official uploads, highlights, interviews and VODs.</p></div></div>
+      <div class="notice-panel"><span class="notice-icon">▷</span><div><b>YouTube connection needed</b><p>Connect the HLE YouTube channel or YouTube Data API to display verified uploads. No unofficial video links are added in this starter.</p></div></div>
+      <div class="video-placeholder"><div class="play-symbol">▶</div><b>THE MEDIA ROOM</b><small>HLE CONTENT, ALL IN ONE PLACE.</small></div>
+    </section>
+
+    <section class="page-section hidden" id="recordsPage">
+      <div class="section-heading"><div><div class="eyebrow">04 / TEAM ARCHIVE</div><h2>THE <em>RECORDS</em></h2><p class="section-sub">Season stats, player history and team achievements.</p></div></div>
+      <div class="records-grid">
+        <div class="record-tile"><span>01</span><b>PLAYER STATS</b><small>Career and season statistics</small></div>
+        <div class="record-tile"><span>02</span><b>TEAM HISTORY</b><small>Past rosters and seasons</small></div>
+        <div class="record-tile"><span>03</span><b>TOURNAMENTS</b><small>Placements and achievements</small></div>
+      </div>
+      <div class="notice-panel"><span class="notice-icon">⌁</span><div><b>Records database not connected</b><p>Statistics and achievements will be shown once a trusted data source is configured.</p></div></div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="#">ORANGE PULSE<span>●</span></a><span>AN UNOFFICIAL FAN-MADE PROJECT · NOT AFFILIATED WITH HLE</span><span>MADE FOR THE ORANGE SIDE.</span></footer>
+
+  <div class="modal-backdrop hidden" id="playerModal" role="dialog" aria-modal="true" aria-label="Player profile">
+    <div class="player-modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
